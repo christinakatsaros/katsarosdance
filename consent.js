@@ -2,6 +2,14 @@
   var PIXEL_ID = '3456202071242260';
   var KEY = 'kd_cookie_consent';
 
+  // Each Setmore booking link has its own code, so the code tells us
+  // which class the button is for. Update this list if a Setmore link changes.
+  var CLASS_LINKS = [
+    ['c3ab4fa5-5517-4080-bcf8-cf80292dbfed', 'Ladies Latin'],
+    ['a1889efb-131a-4a7b-803b-1cde56ef9af1', 'Ladies Latin Technique'],
+    ['d84a7a0f-5841-4907-b067-629b31139b19', "Children's Ballroom and Latin"]
+  ];
+
   function getChoice() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
   }
@@ -23,6 +31,24 @@
     fbq('track', 'PageView');
   }
 
+  function cleanText(value) {
+    return (value || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function setmoreClassName(href) {
+    for (var i = 0; i < CLASS_LINKS.length; i++) {
+      if (href.indexOf(CLASS_LINKS[i][0]) > -1) { return CLASS_LINKS[i][1]; }
+    }
+    return 'Other Setmore class';
+  }
+
+  function whatsappName(href) {
+    var decoded = href;
+    try { decoded = decodeURIComponent(href); } catch (e) {}
+    if (decoded.indexOf('trial') > -1) { return "Children's trial class"; }
+    return 'WhatsApp general';
+  }
+
   // Sends an event to Meta when a visitor clicks a booking, WhatsApp,
   // email or form link. Does nothing unless the pixel is running,
   // which only happens after the visitor has clicked Accept.
@@ -31,16 +57,32 @@
     var el = e.target;
     while (el && el.tagName !== 'A') { el = el.parentNode; }
     if (!el || !el.href) { return; }
+
     var href = el.href.toLowerCase();
+    var buttonText = cleanText(el.textContent) || cleanText(el.getAttribute('aria-label')) || 'icon button';
+    var eventName = null;
+    var className = '';
 
     if (href.indexOf('setmore') > -1) {
-      fbq('track', 'Schedule');
+      eventName = 'Schedule';
+      className = setmoreClassName(href);
     } else if (href.indexOf('wa.me') > -1 || href.indexOf('whatsapp.com') > -1) {
-      fbq('track', 'Contact');
+      eventName = 'Contact';
+      className = whatsappName(href);
     } else if (href.indexOf('mailto:') === 0) {
-      fbq('track', 'Contact');
+      eventName = 'Contact';
+      className = 'Email';
     } else if (href.indexOf('forms.gle') > -1 || href.indexOf('docs.google.com/forms') > -1) {
-      fbq('track', 'Lead');
+      eventName = 'Lead';
+      className = "Children's registration form";
+    }
+
+    if (eventName) {
+      fbq('track', eventName, {
+        content_name: className,
+        content_category: buttonText,
+        page: window.location.pathname
+      });
     }
   }
 
