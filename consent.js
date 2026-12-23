@@ -23,6 +23,27 @@
     fbq('track', 'PageView');
   }
 
+  // Sends an event to Meta when a visitor clicks a booking, WhatsApp,
+  // email or form link. Does nothing unless the pixel is running,
+  // which only happens after the visitor has clicked Accept.
+  function trackClick(e) {
+    if (!window.fbq) { return; }
+    var el = e.target;
+    while (el && el.tagName !== 'A') { el = el.parentNode; }
+    if (!el || !el.href) { return; }
+    var href = el.href.toLowerCase();
+
+    if (href.indexOf('setmore') > -1) {
+      fbq('track', 'Schedule');
+    } else if (href.indexOf('wa.me') > -1 || href.indexOf('whatsapp.com') > -1) {
+      fbq('track', 'Contact');
+    } else if (href.indexOf('mailto:') === 0) {
+      fbq('track', 'Contact');
+    } else if (href.indexOf('forms.gle') > -1 || href.indexOf('docs.google.com/forms') > -1) {
+      fbq('track', 'Lead');
+    }
+  }
+
   function removeBanner() {
     var el = document.getElementById('kd-cookie-banner');
     if (el) { el.parentNode.removeChild(el); }
@@ -71,6 +92,7 @@
   window.openCookieSettings = showBanner;
 
   function init() {
+    document.addEventListener('click', trackClick);
     var choice = getChoice();
     if (choice === 'accepted') {
       loadPixel();
