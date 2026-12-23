@@ -2034,3 +2034,252 @@ footer strong {
     }
 
 }
+/* ========================================
+   KATSAROS DANCE
+   UPDATED HOMEPAGE STYLING
+   ======================================== */
+
+/* HERO SECTION */
+
+.new-home .home-hero h1 {
+    line-height: 1.05;
+}
+
+.new-home .hero-description {
+    margin-bottom: 28px;
+}
+
+.new-home .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.new-home .home-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #e1a2b2;
+}
+
+/* SECTION SPACING */
+
+.new-home .home-intro,
+.new-home .home-discover,
+.new-home .home-benefits,
+.new-home .home-wedding,
+.new-home .lessons-page-section {
+    padding: clamp(60px, 7vw, 105px) 8%;
+}
+
+/* CENTRED INTRODUCTIONS */
+
+.new-home .home-intro .narrow-content,
+.new-home .home-wedding .narrow-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.new-home .narrow-content h2,
+.new-home .section-heading h2 {
+    font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+    line-height: 1.08;
+}
+
+.new-home .narrow-content > p:not(.eyebrow) {
+    margin-bottom: 18px;
+}
+
+.new-home .section-heading.centred {
+    margin-bottom: 42px;
+}
+
+/* BALLROOM AND LATIN */
+
+.new-home .home-discover {
+    background: #f7f3ef;
+    color: #171313;
+}
+
+.new-home .home-style-grid,
+.new-home .home-benefit-grid,
+.new-home .lesson-page-grid {
+    display: grid;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.new-home .home-style-grid article {
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid #d9c5c6;
+    background: #efe7e2;
+}
+
+.new-home .home-style-grid h3 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.new-home .dance-list {
+    margin-top: 20px;
+    color: #8f5364;
+    font-weight: 600;
+}
+
+/* BENEFITS OF DANCING */
+
+.new-home .home-benefit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.new-home .home-benefit-grid article {
+    padding: 24px 0;
+    border-top: 1px solid #655057;
+}
+
+.new-home .home-benefit-grid h3 {
+    font-size: 1.65rem;
+    font-weight: 400;
+    color: #dfa0b0;
+    margin-bottom: 10px;
+}
+
+.new-home .home-benefit-grid p {
+    color: #d5cfcc;
+}
+
+/* CLASS CARDS */
+
+.new-home .lesson-page-grid article {
+    min-width: 0;
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.new-home .lesson-page-grid h2 {
+    line-height: 1.15;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.new-home .lesson-page-grid article .eyebrow {
+    color: #e1a2b2;
+}
+
+.new-home .lesson-page-grid article > .button {
+    margin-top: 12px;
+}
+
+.new-home .button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* WEDDING DANCE */
+
+.new-home .home-wedding {
+    background: #ead8dc;
+}
+
+.new-home .home-wedding .button {
+    margin-top: 12px;
+}
+
+/* PROFESSIONAL EXPERTISE */
+
+.new-home .split-image img {
+    object-position: 67% center;
+}
+
+/* FINAL CALL TO ACTION */
+
+.new-home .contact-cta h2 {
+    font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+}
+
+/* CHILDREN'S BOOKINGS */
+
+.child-booking-options {
+    margin-top: 20px;
+}
+
+.child-booking-options .button {
+    margin: 0 8px 12px 0;
+    white-space: normal;
+    max-width: 100%;
+}
+
+.child-booking-options p {
+    margin-top: 12px;
+}
+
+/* FOOTER POLICY LINKS */
+
+.policy-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.policy-footer-links a {
+    color: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+/* ACCESSIBILITY */
+
+.new-home a:focus-visible,
+.new-home button:focus-visible {
+    outline: 3px solid #a75f73;
+    outline-offset: 4px;
+}
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 768px) {
+
+    .new-home .home-intro,
+    .new-home .home-discover,
+    .new-home .home-benefits,
+    .new-home .home-wedding,
+    .new-home .lessons-page-section {
+        padding: 60px 6%;
+    }
+
+    .new-home .home-style-grid,
+    .new-home .home-benefit-grid,
+    .new-home .lesson-page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .new-home .home-actions .button {
+        padding: 13px 20px;
+    }
+
+    .new-home .split-image {
+        min-height: 0;
+        height: 420px;
+    }
+
+    .new-home .split-copy {
+        padding: 60px 6%;
+    }
+
+    .new-home .eyebrow {
+        letter-spacing: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
